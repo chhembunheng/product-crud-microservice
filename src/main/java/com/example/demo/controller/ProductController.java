@@ -6,6 +6,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Optional;
+
 
 @Controller
 @RequestMapping("/products")
@@ -25,7 +27,7 @@ public class ProductController {
 
     @GetMapping("/edit/{id}")
     public String editPage(@PathVariable Long id, Model model) {
-        Product product = productService.getProductById(id);
+        Optional<Product> product = productService.getProductById(id);
         model.addAttribute("product", product);
         model.addAttribute("products", productService.getAllProducts());
         return "product-page";

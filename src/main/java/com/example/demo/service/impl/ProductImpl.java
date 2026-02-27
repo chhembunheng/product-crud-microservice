@@ -6,6 +6,7 @@ import com.example.demo.service.ProductService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ProductImpl implements ProductService {
@@ -34,9 +35,8 @@ public class ProductImpl implements ProductService {
         productRepository.save(product);
     }
 
-    @Override
-    public Product getProductById(Long id) {
-        return productRepository.getReferenceById(id);
+    public Optional<Product> getProductById(Long id) {
+        return productRepository.findById(id);
     }
 
     @Override
